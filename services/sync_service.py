@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import sqlite3
 import time
+import threading
 from pathlib import Path
 
 import libsql_client
@@ -954,27 +955,30 @@ def pull_turso_to_local(ensure_schema=True, fast=False):
     return {"ok": True, "stats": stats}
 
 
+_sync_lock = threading.Lock()
+
 def sync_bidirectional(fast=True):
     """Sincroniza en ambos sentidos.
 
     En modo rapido evita verificar todo el esquema remoto y consulta primero
     la tabla ligera de cambios.
     """
+    global _sync_lock
+    with _sync_lock:
+        start_time = time.perf_counter()
+        _log_sync_event(f"sync start fast={fast}")
+        if not fast:
+            # ensure_turso_schema uses a session-level cache, so this is nearly
+            # instant after the first call in this process.
+            ensure_turso_schema()
 
-    start_time = time.perf_counter()
-    _log_sync_event(f"sync start fast={fast}")
-    if not fast:
-        # ensure_turso_schema uses a session-level cache, so this is nearly
-        # instant after the first call in this process.
-        ensure_turso_schema()
-
-    first_pull = pull_turso_to_local(ensure_schema=False, fast=fast)
-    push_result = push_local_snapshot_to_turso(include_catalogs=False, ensure_schema=False)
-    _log_sync_event(
-        f"sync completed fast={fast} pull_skipped={first_pull.get('skipped')} push_skipped={push_result.get('skipped')} elapsed={time.perf_counter() - start_time:.3f}s"
-    )
-    return {
-        "ok": True,
-        "pushed_tables": push_result["tables"],
-        "first_pull_stats": first_pull["stats"],
-    }
+        first_pull = pull_turso_to_local(ensure_schema=False, fast=fast)
+        push_result = push_local_snapshot_to_turso(include_catalogs=False, ensure_schema=False)
+        _log_sync_event(
+            f"sync completed fast={fast} pull_skipped={first_pull.get('skipped')} push_skipped={push_result.get('skipped')} elapsed={time.perf_counter() - start_time:.3f}s"
+        )
+        return {
+            "ok": True,
+            "pushed_tables": push_result["tables"],
+            "first_pull_stats": first_pull["stats"],
+        }
