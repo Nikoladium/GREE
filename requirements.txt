@@ -1,0 +1,19 @@
+# =============================================================================
+# GREE - Gestión de Reservas ESIC
+# =============================================================================
+# Fecha de congelación: 2026-05-23
+# Python: 3.13+
+# Plataforma: Windows 11
+#
+# Para instalar en un PC nuevo:
+#   python -m venv venv
+#   venv\Scripts\activate
+#   pip install -r requirements.txt
+# =============================================================================
+
+flet==0.85.1
+flet-desktop==0.85.1
+cryptography>=44.0.0
+libsql-client==0.3.1
+pandas==3.0.3
+python-dotenv==1.2.2

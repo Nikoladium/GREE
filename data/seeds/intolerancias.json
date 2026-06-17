@@ -1,0 +1,98 @@
+[
+  {
+    "codigo_indice": 1,
+    "codigo": "GLUTEN",
+    "nombre": "Cereales con gluten",
+    "descripcion": "Trigo, centeno, cebada, avena, espelta, kamut o variedades hibridas."
+  },
+  {
+    "codigo_indice": 2,
+    "codigo": "CRUSTACEOS",
+    "nombre": "Crustaceos",
+    "descripcion": "Crustaceos y productos a base de crustaceos."
+  },
+  {
+    "codigo_indice": 3,
+    "codigo": "HUEVOS",
+    "nombre": "Huevos",
+    "descripcion": "Huevos y productos a base de huevo."
+  },
+  {
+    "codigo_indice": 4,
+    "codigo": "PESCADO",
+    "nombre": "Pescado",
+    "descripcion": "Pescado y productos a base de pescado."
+  },
+  {
+    "codigo_indice": 5,
+    "codigo": "CACAHUETES",
+    "nombre": "Cacahuetes",
+    "descripcion": "Cacahuetes y productos a base de cacahuetes."
+  },
+  {
+    "codigo_indice": 6,
+    "codigo": "SOJA",
+    "nombre": "Soja",
+    "descripcion": "Soja y productos a base de soja."
+  },
+  {
+    "codigo_indice": 7,
+    "codigo": "LECHE",
+    "nombre": "Leche / lactosa",
+    "descripcion": "Leche y derivados, incluida la lactosa."
+  },
+  {
+    "codigo_indice": 8,
+    "codigo": "FRUTOS_CASCARA",
+    "nombre": "Frutos de cascara",
+    "descripcion": "Almendras, avellanas, nueces, anacardos, pacanas, nueces de Brasil, pistachos y macadamias."
+  },
+  {
+    "codigo_indice": 9,
+    "codigo": "APIO",
+    "nombre": "Apio",
+    "descripcion": "Apio y productos derivados."
+  },
+  {
+    "codigo_indice": 10,
+    "codigo": "MOSTAZA",
+    "nombre": "Mostaza",
+    "descripcion": "Mostaza y productos derivados."
+  },
+  {
+    "codigo_indice": 11,
+    "codigo": "SESAMO",
+    "nombre": "Sesamo",
+    "descripcion": "Granos de sesamo y productos a base de granos de sesamo."
+  },
+  {
+    "codigo_indice": 12,
+    "codigo": "SULFITOS",
+    "nombre": "Sulfitos",
+    "descripcion": "Dioxido de azufre y sulfitos en concentraciones superiores a 10 mg/kg o 10 mg/l."
+  },
+  {
+    "codigo_indice": 13,
+    "codigo": "ALTRAMUCES",
+    "nombre": "Altramuces",
+    "descripcion": "Altramuces y productos a base de altramuces."
+  },
+  {
+    "codigo_indice": 14,
+    "codigo": "MOLUSCOS",
+    "nombre": "Moluscos",
+    "descripcion": "Moluscos y productos a base de moluscos."
+  },
+  {
+    "codigo_indice": 15,
+    "codigo": "VEGETARIANO",
+    "nombre": "Vegetariano",
+    "descripcion": "Necesidad dietetica vegetariana."
+  },
+  {
+    "codigo_indice": 16,
+    "codigo": "MUSULMAN_HALAL",
+    "nombre": "Musulman / halal",
+    "descripcion": "Necesidad dietetica musulmana o halal."
+  }
+]

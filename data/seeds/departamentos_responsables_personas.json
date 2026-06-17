@@ -1,0 +1,326 @@
+[
+  {
+    "departamento": {
+      "codigo": "2000",
+      "nombre": "ACTIVIDADES C/ALUMNOS",
+      "descripcion": "ACTIVIDADES C/ALUMNOS",
+      "orden": 10
+    },
+    "responsables": [
+      {
+        "codigo": "R2000_1",
+        "nombre": "Vicente Fuerte",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2002",
+      "nombre": "SERVICIOS DPTO",
+      "descripcion": "SERVICIOS DPTO",
+      "orden": 20
+    },
+    "responsables": [
+      {
+        "codigo": "R2002_1",
+        "nombre": "Vicente Fuerte",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2020",
+      "nombre": "INVESTIGACION",
+      "descripcion": "INVESTIGACION",
+      "orden": 30
+    },
+    "responsables": [
+      {
+        "codigo": "R2020_1",
+        "nombre": "Maria Guijarro",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2101",
+      "nombre": "ACTIVIDADES C/ALUMNOS",
+      "descripcion": "ACTIVIDADES C/ALUMNOS",
+      "orden": 40
+    },
+    "responsables": [
+      {
+        "codigo": "R2101_1",
+        "nombre": "MJ Gadea",
+        "es_principal": 1
+      },
+      {
+        "codigo": "R2101_2",
+        "nombre": "Aitana Claramunt",
+        "es_principal": 0
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2100",
+      "nombre": "SERVICIOS DPTO",
+      "descripcion": "SERVICIOS DPTO",
+      "orden": 50
+    },
+    "responsables": [
+      {
+        "codigo": "R2100_1",
+        "nombre": "MJ Gadea",
+        "es_principal": 1
+      },
+      {
+        "codigo": "R2100_2",
+        "nombre": "Aitana Claramunt",
+        "es_principal": 0
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2200",
+      "nombre": "ACTIVIDADES C/ALUMNOS",
+      "descripcion": "ACTIVIDADES C/ALUMNOS",
+      "orden": 60
+    },
+    "responsables": [
+      {
+        "codigo": "R2200_1",
+        "nombre": "Jorge Cachinero",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2201",
+      "nombre": "SERVICIOS DPTO",
+      "descripcion": "SERVICIOS DPTO",
+      "orden": 70
+    },
+    "responsables": [
+      {
+        "codigo": "R2201_1",
+        "nombre": "Jorge Cachinero",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2004",
+      "nombre": "CALIDAD UNIV",
+      "descripcion": "CALIDAD UNIV",
+      "orden": 80
+    },
+    "responsables": [
+      {
+        "codigo": "R2004_1",
+        "nombre": "Tamara Rodil",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2203",
+      "nombre": "CALIDAD B2C",
+      "descripcion": "CALIDAD B2C",
+      "orden": 90
+    },
+    "responsables": [
+      {
+        "codigo": "R2203_1",
+        "nombre": "Tamara Rodil",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "2804",
+      "nombre": "MASESIC",
+      "descripcion": "MASESIC",
+      "orden": 100
+    },
+    "responsables": [
+      {
+        "codigo": "R2804_1",
+        "nombre": "Charrancha",
+        "es_principal": 1
+      },
+      {
+        "codigo": "R2804_2",
+        "nombre": "Marcelo",
+        "es_principal": 0
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3016",
+      "nombre": "UDP",
+      "descripcion": "UDP",
+      "orden": 110
+    },
+    "responsables": [
+      {
+        "codigo": "R3016_1",
+        "nombre": "Belen Macias",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3206",
+      "nombre": "ADMISIONES UNIV",
+      "descripcion": "ADMISIONES UNIV",
+      "orden": 120
+    },
+    "responsables": [
+      {
+        "codigo": "R3206_1",
+        "nombre": "Alberto Ramos",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3207",
+      "nombre": "ADMISIONES POSTGRADO",
+      "descripcion": "ADMISIONES POSTGRADO",
+      "orden": 130
+    },
+    "responsables": [
+      {
+        "codigo": "R3207_1",
+        "nombre": "Alberto Ramos",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3517",
+      "nombre": "MARKETING",
+      "descripcion": "MARKETING",
+      "orden": 140
+    },
+    "responsables": [
+      {
+        "codigo": "R3517_1",
+        "nombre": "Alberto Ramos",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3301",
+      "nombre": "DIRECCION CAMPUS",
+      "descripcion": "DIRECCION CAMPUS",
+      "orden": 150
+    },
+    "responsables": [
+      {
+        "codigo": "R3301_1",
+        "nombre": "Agustin Carrilero",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3503",
+      "nombre": "COMUNICACION",
+      "descripcion": "COMUNICACION",
+      "orden": 160
+    },
+    "responsables": [
+      {
+        "codigo": "R3503_1",
+        "nombre": "Zarza Leon",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "3701",
+      "nombre": "INNOVACION DIGITAL",
+      "descripcion": "INNOVACION DIGITAL",
+      "orden": 170
+    },
+    "responsables": [
+      {
+        "codigo": "R3701_1",
+        "nombre": "David Reolid",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "4001",
+      "nombre": "SERVICIOS GENERALES",
+      "descripcion": "SERVICIOS GENERALES",
+      "orden": 180
+    },
+    "responsables": [
+      {
+        "codigo": "R4001_1",
+        "nombre": "Sofia Piqueras",
+        "es_principal": 1
+      },
+      {
+        "codigo": "R4001_2",
+        "nombre": "Teresa Salvador",
+        "es_principal": 0
+      }
+    ],
+    "solicitantes": []
+  },
+  {
+    "departamento": {
+      "codigo": "D999",
+      "nombre": "EXTERNO / OTROS",
+      "descripcion": "EXTERNO / OTROS",
+      "orden": 190
+    },
+    "responsables": [
+      {
+        "codigo": "RD999_1",
+        "nombre": "Responsable Externo",
+        "es_principal": 1
+      }
+    ],
+    "solicitantes": []
+  }
+]

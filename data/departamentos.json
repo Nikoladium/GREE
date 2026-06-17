@@ -1,0 +1,196 @@
+[
+    {
+        "codigo": "2000",
+        "nombre": "ACTIVIDADES C/ALUMNOS",
+        "descripcion": "ACTIVIDADES C/ALUMNOS",
+        "orden": 10,
+        "responsables": [
+            "Vicente Fuerte"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2002",
+        "nombre": "SERVICIOS DPTO",
+        "descripcion": "SERVICIOS DPTO",
+        "orden": 20,
+        "responsables": [
+            "Vicente Fuerte"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2020",
+        "nombre": "INVESTIGACION",
+        "descripcion": "INVESTIGACION",
+        "orden": 30,
+        "responsables": [
+            "Maria Guijarro"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2101",
+        "nombre": "ACTIVIDADES C/ALUMNOS",
+        "descripcion": "ACTIVIDADES C/ALUMNOS",
+        "orden": 40,
+        "responsables": [
+            "MJ Gadea",
+            "Aitana Claramunt"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2100",
+        "nombre": "SERVICIOS DPTO",
+        "descripcion": "SERVICIOS DPTO",
+        "orden": 50,
+        "responsables": [
+            "MJ Gadea",
+            "Aitana Claramunt"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2200",
+        "nombre": "ACTIVIDADES C/ALUMNOS",
+        "descripcion": "ACTIVIDADES C/ALUMNOS",
+        "orden": 60,
+        "responsables": [
+            "Jorge Cachinero"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2201",
+        "nombre": "SERVICIOS DPTO",
+        "descripcion": "SERVICIOS DPTO",
+        "orden": 70,
+        "responsables": [
+            "Jorge Cachinero"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2004",
+        "nombre": "CALIDAD UNIV",
+        "descripcion": "CALIDAD UNIV",
+        "orden": 80,
+        "responsables": [
+            "Tamara Rodil"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2203",
+        "nombre": "CALIDAD B2C",
+        "descripcion": "CALIDAD B2C",
+        "orden": 90,
+        "responsables": [
+            "Tamara Rodil"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "2804",
+        "nombre": "MASESIC",
+        "descripcion": "MASESIC",
+        "orden": 100,
+        "responsables": [
+            "Charrancha",
+            "Marcelo"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3016",
+        "nombre": "UDP",
+        "descripcion": "UDP",
+        "orden": 110,
+        "responsables": [
+            "Belen Macias"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3206",
+        "nombre": "ADMISIONES UNIV",
+        "descripcion": "ADMISIONES UNIV",
+        "orden": 120,
+        "responsables": [
+            "Alberto Ramos"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3207",
+        "nombre": "ADMISIONES POSTGRADO",
+        "descripcion": "ADMISIONES POSTGRADO",
+        "orden": 130,
+        "responsables": [
+            "Alberto Ramos"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3517",
+        "nombre": "MARKETING",
+        "descripcion": "MARKETING",
+        "orden": 140,
+        "responsables": [
+            "Alberto Ramos"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3301",
+        "nombre": "DIRECCION CAMPUS",
+        "descripcion": "DIRECCION CAMPUS",
+        "orden": 150,
+        "responsables": [
+            "Agustin Carrilero"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3503",
+        "nombre": "COMUNICACION",
+        "descripcion": "COMUNICACION",
+        "orden": 160,
+        "responsables": [
+            "Zarza Leon"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "3701",
+        "nombre": "INNOVACION DIGITAL",
+        "descripcion": "INNOVACION DIGITAL",
+        "orden": 170,
+        "responsables": [
+            "David Reolid"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "4001",
+        "nombre": "SERVICIOS GENERALES",
+        "descripcion": "SERVICIOS GENERALES",
+        "orden": 180,
+        "responsables": [
+            "Sofia Piqueras",
+            "Teresa Salvador"
+        ],
+        "solicitantes": []
+    },
+    {
+        "codigo": "D999",
+        "nombre": "EXTERNO / OTROS",
+        "descripcion": "EXTERNO / OTROS",
+        "orden": 190,
+        "responsables": [
+            "Responsable Externo"
+        ],
+        "solicitantes": []
+    }
+]

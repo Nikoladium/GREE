@@ -1,0 +1,974 @@
+[
+  {
+    "codigo": "COF1",
+    "nombre": "Coffee Break 1",
+    "categoria": "Coffee",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 3.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 10,
+    "notas_internas": "Fuente: fotocopia Coffee Break 1.",
+    "componentes": [
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe termo",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Leche",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua 33 cl",
+        "orden": 30,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": []
+  },
+  {
+    "codigo": "COF2",
+    "nombre": "Coffee Break 2",
+    "categoria": "Coffee",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 4.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 20,
+    "notas_internas": "Fuente: fotocopia Coffee Break 2.",
+    "componentes": [
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe termo",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Leche",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua 33 cl",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Mini bolleria (1 unidad)",
+        "orden": 40,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "DULCE",
+        "nombre": "Extra dulce",
+        "precio_sin_iva": 1.0,
+        "aplica_por_pax": 1,
+        "orden": 10
+      },
+      {
+        "codigo": "SALADO",
+        "nombre": "Extra salado",
+        "precio_sin_iva": 1.0,
+        "aplica_por_pax": 1,
+        "orden": 20
+      },
+      {
+        "codigo": "TORTILLA",
+        "nombre": "Extra tortilla",
+        "precio_sin_iva": 2.0,
+        "aplica_por_pax": 1,
+        "orden": 30
+      }
+    ]
+  },
+  {
+    "codigo": "COF3",
+    "nombre": "Coffee Break 3",
+    "categoria": "Coffee",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 5.5,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 30,
+    "notas_internas": "Fuente: fotocopia Coffee Break 3.",
+    "componentes": [
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe termo",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Leche",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Zumo",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua 33 cl",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Mini bolleria variada (2 unidades)",
+        "orden": 50,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "DULCE",
+        "nombre": "Extra dulce",
+        "precio_sin_iva": 1.0,
+        "aplica_por_pax": 1,
+        "orden": 10
+      },
+      {
+        "codigo": "SALADO",
+        "nombre": "Extra salado",
+        "precio_sin_iva": 1.0,
+        "aplica_por_pax": 1,
+        "orden": 20
+      },
+      {
+        "codigo": "TORTILLA",
+        "nombre": "Extra tortilla",
+        "precio_sin_iva": 2.0,
+        "aplica_por_pax": 1,
+        "orden": 30
+      }
+    ]
+  },
+  {
+    "codigo": "COF4",
+    "nombre": "Coffee Break 4",
+    "categoria": "Coffee",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 7.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 40,
+    "notas_internas": "Fuente: fotocopia Coffee Break 4.",
+    "componentes": [
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe Nespresso",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Leche",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Infusiones",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Zumo de naranja natural",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua 33 cl",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Mini bolleria dulce (1 unidad)",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Panecillo de jamon iberico (1 unidad)",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Mas de 30 pax: cafe en termo.",
+        "orden": 80,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "DULCE",
+        "nombre": "Extra dulce",
+        "precio_sin_iva": 1.0,
+        "aplica_por_pax": 1,
+        "orden": 10
+      },
+      {
+        "codigo": "SALADO",
+        "nombre": "Extra salado",
+        "precio_sin_iva": 1.0,
+        "aplica_por_pax": 1,
+        "orden": 20
+      },
+      {
+        "codigo": "TORTILLA",
+        "nombre": "Extra tortilla",
+        "precio_sin_iva": 2.0,
+        "aplica_por_pax": 1,
+        "orden": 30
+      }
+    ]
+  },
+  {
+    "codigo": "APE1",
+    "nombre": "Aperitivo 1",
+    "categoria": "Aperitivo",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 6.5,
+    "iva_incluido": 0,
+    "duracion_minutos": 35,
+    "requiere_camarero_extra": 1,
+    "activo": 1,
+    "orden": 110,
+    "notas_internas": "Fuente: fotocopia Aperitivo 1.",
+    "componentes": [
+      {
+        "grupo": "comida",
+        "descripcion": "Jamon iberico",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Plato de queso",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vinos tintos y blancos",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cerveza",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Refrescos y agua",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Servicio extra de camarero se cobra aparte.",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Duracion servicio bebidas 30/35 minutos.",
+        "orden": 70,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "CAMARERO_EXTRA",
+        "nombre": "Camarero extra",
+        "precio_sin_iva": 0.0,
+        "aplica_por_pax": 0,
+        "orden": 10
+      }
+    ]
+  },
+  {
+    "codigo": "APE2",
+    "nombre": "Aperitivo 2",
+    "categoria": "Aperitivo",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 9.5,
+    "iva_incluido": 0,
+    "duracion_minutos": 35,
+    "requiere_camarero_extra": 1,
+    "activo": 1,
+    "orden": 120,
+    "notas_internas": "Fuente: fotocopia Aperitivo 2.",
+    "componentes": [
+      {
+        "grupo": "comida",
+        "descripcion": "Tabla de jamon iberico",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Tabla de queso",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Tortilla de patatas",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vinos tintos y blancos",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cerveza",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Refrescos y agua",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Servicio extra de camarero se cobra aparte.",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Duracion servicio bebidas 30/35 minutos.",
+        "orden": 80,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "CAMARERO_EXTRA",
+        "nombre": "Camarero extra",
+        "precio_sin_iva": 0.0,
+        "aplica_por_pax": 0,
+        "orden": 10
+      }
+    ]
+  },
+  {
+    "codigo": "APE3",
+    "nombre": "Aperitivo 3",
+    "categoria": "Aperitivo",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 15.5,
+    "iva_incluido": 0,
+    "duracion_minutos": 35,
+    "requiere_camarero_extra": 1,
+    "activo": 1,
+    "orden": 130,
+    "notas_internas": "Fuente: fotocopia Aperitivo 3.",
+    "componentes": [
+      {
+        "grupo": "comida",
+        "descripcion": "Tabla de ibericos",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Surtido de quesos",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Croquetas variadas",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Pincho de tortilla",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vinos tintos y blancos",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cerveza",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Refrescos y agua",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Servicio extra de camarero se cobra aparte.",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Duracion servicio bebidas 30/35 minutos.",
+        "orden": 90,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "CAMARERO_EXTRA",
+        "nombre": "Camarero extra",
+        "precio_sin_iva": 0.0,
+        "aplica_por_pax": 0,
+        "orden": 10
+      }
+    ]
+  },
+  {
+    "codigo": "COC1",
+    "nombre": "Cocktail 1",
+    "categoria": "Cocktail",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 20.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 60,
+    "requiere_camarero_extra": 1,
+    "activo": 1,
+    "orden": 210,
+    "notas_internas": "Fuente: fotocopia Cocktail 1.",
+    "componentes": [
+      {
+        "grupo": "comida",
+        "descripcion": "Jamon iberico",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Queso curado",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Pincho tortilla patata",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Croquetas",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Brocheta",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Hummus",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Arroz degustacion",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Fruta variada y dulces",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vinos tintos y blancos",
+        "orden": 90,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cervezas y refrescos",
+        "orden": 100,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua",
+        "orden": 110,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe e infusiones",
+        "orden": 120,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Servicio extra de camarero se cobra aparte.",
+        "orden": 130,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Duracion servicio bebidas 60 minutos.",
+        "orden": 140,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "CAMARERO_EXTRA",
+        "nombre": "Camarero extra",
+        "precio_sin_iva": 0.0,
+        "aplica_por_pax": 0,
+        "orden": 10
+      }
+    ]
+  },
+  {
+    "codigo": "COC2",
+    "nombre": "Cocktail 2",
+    "categoria": "Cocktail",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 30.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 60,
+    "requiere_camarero_extra": 1,
+    "activo": 1,
+    "orden": 220,
+    "notas_internas": "Fuente: fotocopia Cocktail 2.",
+    "componentes": [
+      {
+        "grupo": "comida",
+        "descripcion": "Gamba torpedo",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Rollito crujiente de lechon y verduras",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Ensalada de marisco",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Mini burrito mexicano",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Tosta de aguacate y salmon",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Arroz degustacion",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Fruta variada y dulce",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vinos tintos y blancos",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cervezas y refrescos",
+        "orden": 90,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua",
+        "orden": 100,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe e infusiones",
+        "orden": 110,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Servicio extra de camarero se cobra aparte.",
+        "orden": 120,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": [
+      {
+        "codigo": "CAMARERO_EXTRA",
+        "nombre": "Camarero extra",
+        "precio_sin_iva": 0.0,
+        "aplica_por_pax": 0,
+        "orden": 10
+      }
+    ]
+  },
+  {
+    "codigo": "MENB",
+    "nombre": "Menu basico",
+    "categoria": "Menu",
+    "tipo_aforo": "menu",
+    "precio_sin_iva": 14.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 310,
+    "notas_internas": "Menu de la linea servido en mesa y asistido por camarero.",
+    "componentes": [
+      {
+        "grupo": "comida",
+        "descripcion": "Ensalada",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Plato principal",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "comida",
+        "descripcion": "Postre",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino tinto y blanco",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cerveza o refresco",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Bebidas incluidas durante el servicio",
+        "orden": 90,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe incluido",
+        "orden": 100,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "servicio",
+        "descripcion": "Menu servido en mesa asistido por camarero",
+        "orden": 110,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": []
+  },
+  {
+    "codigo": "MEN1",
+    "nombre": "Menu 1",
+    "categoria": "Menu",
+    "tipo_aforo": "menu",
+    "precio_sin_iva": 22.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 320,
+    "notas_internas": "En temporada de verano, entrantes salmorejo o gazpacho.",
+    "componentes": [
+      {
+        "grupo": "entrante",
+        "descripcion": "Ensalada variada",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "principal",
+        "descripcion": "Paella",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Coulant de chocolate con helado",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Fruta de temporada",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino tinto",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino blanco",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua, refresco y cerveza",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe e infusiones",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "nota",
+        "descripcion": "En temporada de verano, entrantes salmorejo o gazpacho.",
+        "orden": 90,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": []
+  },
+  {
+    "codigo": "MEN2",
+    "nombre": "Menu 2",
+    "categoria": "Menu",
+    "tipo_aforo": "menu",
+    "precio_sin_iva": 30.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 330,
+    "notas_internas": "En temporada de verano, entrantes salmorejo o gazpacho.",
+    "componentes": [
+      {
+        "grupo": "entrante",
+        "descripcion": "Tosta de aguacate",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "principal",
+        "descripcion": "Salmon o merluza con verdura y patatas",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Tiramisu",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Fruta de temporada",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino tinto",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino blanco",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua, refresco y cerveza",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe e infusiones",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "nota",
+        "descripcion": "En temporada de verano, entrantes salmorejo o gazpacho.",
+        "orden": 90,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": []
+  },
+  {
+    "codigo": "MEN3",
+    "nombre": "Menu 3",
+    "categoria": "Menu",
+    "tipo_aforo": "menu",
+    "precio_sin_iva": 35.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 340,
+    "notas_internas": "En temporada de verano, entrantes salmorejo o gazpacho.",
+    "componentes": [
+      {
+        "grupo": "entrante",
+        "descripcion": "Ensalada de aguacate",
+        "orden": 10,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "principal",
+        "descripcion": "Solomillo de cerdo con verdura y patatas",
+        "orden": 20,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Pudin casero",
+        "orden": 30,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "postre",
+        "descripcion": "Fruta de temporada",
+        "orden": 40,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino tinto",
+        "orden": 50,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Vino blanco",
+        "orden": 60,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Agua, refresco y cerveza",
+        "orden": 70,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "bebida",
+        "descripcion": "Cafe e infusiones",
+        "orden": 80,
+        "es_nota_interna": 0
+      },
+      {
+        "grupo": "nota",
+        "descripcion": "En temporada de verano, entrantes salmorejo o gazpacho.",
+        "orden": 90,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": []
+  },
+  {
+    "codigo": "PER",
+    "nombre": "Personalizado",
+    "categoria": "Otros",
+    "tipo_aforo": "coctel",
+    "precio_sin_iva": 0.0,
+    "iva_incluido": 0,
+    "duracion_minutos": 0,
+    "requiere_camarero_extra": 0,
+    "activo": 1,
+    "orden": 900,
+    "notas_internas": "Uso para eventos fuera del catalogo o presupuestos manuales.",
+    "componentes": [
+      {
+        "grupo": "nota",
+        "descripcion": "Oferta manual pendiente de definir segun necesidad del evento.",
+        "orden": 10,
+        "es_nota_interna": 0
+      }
+    ],
+    "extras": []
+  }
+]

@@ -1,0 +1,44 @@
+[
+    {
+        "abreviatura": "C1",
+        "nombre": "Comedor 1",
+        "max_pax_menu": 8,
+        "max_pax_coctel": 8,
+        "es_comodin": 0
+    },
+    {
+        "abreviatura": "C2",
+        "nombre": "Comedor 2",
+        "max_pax_menu": 24,
+        "max_pax_coctel": 40,
+        "es_comodin": 0
+    },
+    {
+        "abreviatura": "SM",
+        "nombre": "Sala Multiusos",
+        "max_pax_menu": 30,
+        "max_pax_coctel": 50,
+        "es_comodin": 0
+    },
+    {
+        "abreviatura": "CF",
+        "nombre": "Cafetería",
+        "max_pax_menu": 100,
+        "max_pax_coctel": 100,
+        "es_comodin": 0
+    },
+    {
+        "abreviatura": "CL",
+        "nombre": "Comedor de Línea",
+        "max_pax_menu": 100,
+        "max_pax_coctel": 100,
+        "es_comodin": 0
+    },
+    {
+        "abreviatura": "OT",
+        "nombre": "Otros",
+        "max_pax_menu": 999,
+        "max_pax_coctel": 999,
+        "es_comodin": 1
+    }
+]

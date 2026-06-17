@@ -1,0 +1,36 @@
+# =============================================================================
+# GREE - .gitignore
+# =============================================================================
+
+# --- Entorno virtual ---
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Base de datos local (cada PC tiene la suya) ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# --- Variables de entorno (contiene secretos reales) ---
+.env
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Sistema ---
+Thumbs.db
+.DS_Store
+
+# --- PyInstaller / Build outputs ---
+dist/
+build/
+
+# --- Logs ---
+*.log
+*log*.txt
