@@ -501,10 +501,14 @@ def _build_upsert_statement(client, table_name, row):
 
 
 _remote_id_cache = {}
+_remote_extra_id_cache = {}
+_local_extra_id_cache = {}
 
 def _clear_remote_id_cache():
-    global _remote_id_cache
+    global _remote_id_cache, _remote_extra_id_cache, _local_extra_id_cache
     _remote_id_cache = {}
+    _remote_extra_id_cache = {}
+    _local_extra_id_cache = {}
 
 def _remote_id_by_sync_id(client, table_name, sync_id):
     if not sync_id:
@@ -518,7 +522,46 @@ def _remote_id_by_sync_id(client, table_name, sync_id):
             _remote_id_cache[table_name] = {}
     return _remote_id_cache[table_name].get(sync_id)
 
-def _prepare_remote_row(client, table_name, row):
+def _remote_extra_id_by_local_id(client, conn, local_extra_id):
+    if not local_extra_id:
+        return None
+    global _remote_extra_id_cache
+    if local_extra_id in _remote_extra_id_cache:
+        return _remote_extra_id_cache[local_extra_id]
+    local_row = conn.execute("SELECT evento_id, codigo FROM evento_extras WHERE id = ?", (local_extra_id,)).fetchone()
+    if not local_row:
+        return None
+    evento_id, codigo = local_row[0], local_row[1]
+    try:
+        res = client.execute("SELECT id FROM evento_extras WHERE evento_id = ? AND codigo = ?", [evento_id, codigo])
+        if res.rows:
+            remote_id = res.rows[0][0]
+            _remote_extra_id_cache[local_extra_id] = remote_id
+            return remote_id
+    except Exception as e:
+        _log_sync_event(f"Error looking up remote extra_id: {e}")
+    return None
+
+def _local_extra_id_by_remote_id(client, conn, remote_extra_id):
+    if not remote_extra_id:
+        return None
+    global _local_extra_id_cache
+    if remote_extra_id in _local_extra_id_cache:
+        return _local_extra_id_cache[remote_extra_id]
+    try:
+        res = client.execute("SELECT evento_id, codigo FROM evento_extras WHERE id = ?", [remote_extra_id])
+        if res.rows:
+            evento_id, codigo = res.rows[0][0], res.rows[0][1]
+            local_row = conn.execute("SELECT id FROM evento_extras WHERE evento_id = ? AND codigo = ?", (evento_id, codigo)).fetchone()
+            if local_row:
+                local_id = local_row[0]
+                _local_extra_id_cache[remote_extra_id] = local_id
+                return local_id
+    except Exception as e:
+        _log_sync_event(f"Error looking up local extra_id: {e}")
+    return None
+
+def _prepare_remote_row(client, table_name, row, conn=None):
     row = dict(row)
     if table_name in SYNC_ID_TABLES:
         row.pop("id", None)
@@ -538,6 +581,11 @@ def _prepare_remote_row(client, table_name, row):
         if reservation_id is None:
             return None
         row["reserva_id"] = reservation_id
+        if table_name == "reserva_evento_extras" and conn:
+            remote_extra_id = _remote_extra_id_by_local_id(client, conn, row.get("extra_id"))
+            if remote_extra_id is None:
+                return None
+            row["extra_id"] = remote_extra_id
     return row
 
 
@@ -662,7 +710,7 @@ def _local_reservation_id(conn, reserva_sync_id):
     return row["id"] if row is not None else None
 
 
-def _prepare_local_row(conn, table_name, row):
+def _prepare_local_row(conn, table_name, row, client=None):
     row = dict(row)
     if table_name == "departamento_personas":
         person_id = _local_person_id(conn, row.get("persona_sync_id"))
@@ -676,6 +724,11 @@ def _prepare_local_row(conn, table_name, row):
         if reservation_id is None:
             return None
         row["reserva_id"] = reservation_id
+        if table_name == "reserva_evento_extras" and client:
+            local_extra_id = _local_extra_id_by_remote_id(client, conn, row.get("extra_id"))
+            if local_extra_id is None:
+                return None
+            row["extra_id"] = local_extra_id
     return row
 
 
@@ -722,7 +775,7 @@ def push_local_snapshot_to_turso(include_catalogs=False, ensure_schema=True):
             statements = []
             statement_changes = []
             for row in local_rows_by_table[table_name]:
-                row = _prepare_remote_row(client, table_name, row)
+                row = _prepare_remote_row(client, table_name, row, conn)
                 if row is None:
                     continue
                 row = _encrypt_pii_fields(table_name, row)
@@ -831,7 +884,7 @@ def pull_turso_to_local(ensure_schema=True, fast=False):
                 for table_name in PULL_TABLES:
                     for remote_row in rows_by_table.get(table_name, []):
                         remote_row = _decrypt_pii_fields(table_name, remote_row)
-                        local_row = _prepare_local_row(conn, table_name, remote_row)
+                        local_row = _prepare_local_row(conn, table_name, remote_row, client)
                         if local_row is None:
                             stats[table_name]["deferred"] += 1
                             continue
@@ -873,7 +926,7 @@ def pull_turso_to_local(ensure_schema=True, fast=False):
             
             for remote_row in rows:
                 remote_row = _decrypt_pii_fields(table_name, remote_row)
-                local_row = _prepare_local_row(conn, table_name, remote_row)
+                local_row = _prepare_local_row(conn, table_name, remote_row, client)
                 if local_row is None:
                     stats[table_name]["deferred"] += 1
                     continue

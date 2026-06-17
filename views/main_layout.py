@@ -315,14 +315,14 @@ class MainLayout:
 
                 # Mostrar el error directamente en el indicador del sidebar
                 self._set_sync_indicator(
-                    "IMPOSIBLE CONECTAR CON LA RED",
+                    "ERROR AL SINCRONIZAR",
                     visible=True,
                     syncing=False,
                     color="#FCA5A5",
                     bgcolor="#450A0A",
                 )
                 self.page.snack_bar = ft.SnackBar(
-                    content=ft.Text("IMPOSIBLE CONECTAR CON LA RED"),
+                    content=ft.Text("ERROR AL SINCRONIZAR"),
                     bgcolor=AppSettings.COLOR_DANGER,
                 )
                 self.page.snack_bar.open = True
