@@ -19,10 +19,10 @@ class DepartmentsModule:
         self.container = ft.Container(
             width=920,
             height=620,
-            bgcolor="white",
+            bgcolor=AppSettings.COLOR_CONTENT,
             padding=18,
             border_radius=20,
-            border=create_border(1, "#E2E8F0"),
+            border=create_border(1, AppSettings.COLOR_BORDER),
             shadow=ft.BoxShadow(
                 color=ft.Colors.BLACK_26,
                 blur_radius=50,
@@ -44,7 +44,7 @@ class DepartmentsModule:
 
     def department_button(self, department):
         is_selected = department["codigo"] == self.selected_code
-        border_color = AppSettings.COLOR_ESIC_BLUE if is_selected else "#E2E8F0"
+        border_color = AppSettings.COLOR_ESIC_BLUE if is_selected else AppSettings.COLOR_BORDER
         return ft.Container(
             content=ft.TextButton(
                 content=ft.Column(
@@ -74,7 +74,7 @@ class DepartmentsModule:
             ),
             border=create_border(2 if is_selected else 1, border_color),
             border_radius=8,
-            bgcolor="#F8FAFC" if is_selected else "white",
+            bgcolor=AppSettings.COLOR_SURFACE_ALT if is_selected else AppSettings.COLOR_CONTENT,
             padding=2,
         )
 
@@ -135,9 +135,9 @@ class DepartmentsModule:
                             vertical_alignment=ft.CrossAxisAlignment.CENTER,
                         ),
                         padding=8,
-                        border=create_border(1, "#E2E8F0"),
+                        border=create_border(1, AppSettings.COLOR_BORDER),
                         border_radius=8,
-                        bgcolor="#FFFFFF",
+                        bgcolor=AppSettings.COLOR_CONTENT,
                         shadow=ft.BoxShadow(color=ft.Colors.BLACK_12, blur_radius=8, offset=ft.Offset(0, 3)),
                     )
                 )
@@ -152,7 +152,7 @@ class DepartmentsModule:
             ),
             padding=10,
             border_radius=8,
-            bgcolor="#F8FAFC",
+            bgcolor=AppSettings.COLOR_SURFACE_ALT,
             shadow=ft.BoxShadow(color=ft.Colors.BLACK_12, blur_radius=12, offset=ft.Offset(0, 4)),
             expand=True,
         )
@@ -312,7 +312,7 @@ class DepartmentsModule:
                         ),
                         padding=10,
                         border_radius=8,
-                        bgcolor="#F8FAFC",
+                        bgcolor=AppSettings.COLOR_SURFACE_ALT,
                     ),
                 ],
                 spacing=8,
@@ -329,7 +329,7 @@ class DepartmentsModule:
                 ft.Row(
                     controls=[
                         self.build_departments_panel(),
-                        ft.Container(width=1, bgcolor="#E2E8F0", height=535),
+                        ft.Container(width=1, bgcolor=AppSettings.COLOR_BORDER, height=535),
                         self.build_detail_panel(),
                     ],
                     spacing=14,

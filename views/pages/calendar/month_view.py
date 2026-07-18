@@ -4,6 +4,7 @@ from datetime import date
 import flet as ft
 
 from config.settings import AppSettings
+from models.pending_modifications_repository import fetch_history
 from views.pages.calendar.ui_helpers import create_border
 
 
@@ -13,6 +14,17 @@ def render_month(module):
     day_height = 66 if len(cal) == 6 else 78
     today = date.today()
     summaries = module.get_month_reservation_summaries(module.year, module.month)
+    month_start = date(module.year, module.month, 1)
+    month_end = date(module.year, module.month, cal_module.monthrange(module.year, module.month)[1])
+    try:
+        pending_rows = fetch_history(
+            date_from=month_start.isoformat(),
+            date_to=month_end.isoformat(),
+            estado="pendiente",
+        )
+        pending_dates = {row["fecha_reserva"] for row in pending_rows}
+    except Exception:
+        pending_dates = set()
 
     header = ft.Row(
         controls=[
@@ -54,6 +66,7 @@ def render_month(module):
             reservations_count, pax_total = summaries.get(day_date.isoformat(), (0, 0))
             background, text_color, border = module.get_day_style(reservations_count, pax_total)
             is_today = day_date == today
+            has_pending_modification = day_date.isoformat() in pending_dates
 
             if is_today:
                 day_number_control = ft.Container(
@@ -70,7 +83,21 @@ def render_month(module):
             day_card = ft.Container(
                 content=ft.Column(
                     controls=[
-                        day_number_control,
+                        ft.Row(
+                            controls=[
+                                day_number_control,
+                                ft.Container(
+                                    width=8,
+                                    height=8,
+                                    bgcolor=ft.Colors.ORANGE,
+                                    border_radius=4,
+                                    tooltip="Modificación pendiente de aprobación",
+                                    visible=has_pending_modification,
+                                ),
+                            ],
+                            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                            vertical_alignment=ft.CrossAxisAlignment.START,
+                        ),
                     ],
                     spacing=2,
                 ),

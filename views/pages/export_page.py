@@ -57,10 +57,10 @@ class ExportModule:
         self.message_color = AppSettings.COLOR_TEXT_MUTED
         self.container = ft.Container(
             width=1000,
-            bgcolor="white",
+            bgcolor=AppSettings.COLOR_CONTENT,
             padding=18,
             border_radius=20,
-            border=create_border(1, "#E2E8F0"),
+            border=create_border(1, AppSettings.COLOR_BORDER),
             shadow=ft.BoxShadow(
                 color=ft.Colors.BLACK_26,
                 blur_radius=50,
@@ -287,7 +287,7 @@ class ExportModule:
             ),
             padding=10,
             border_radius=8,
-            bgcolor="#F8FAFC",
+            bgcolor=AppSettings.COLOR_SURFACE_ALT,
             shadow=ft.BoxShadow(color=ft.Colors.BLACK_12, blur_radius=12, offset=ft.Offset(0, 4)),
         )
 
@@ -307,9 +307,9 @@ class ExportModule:
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
             ),
             padding=ft.Padding(12, 10, 12, 10),
-            border=create_border(1, "#E2E8F0"),
+            border=create_border(1, AppSettings.COLOR_BORDER),
             border_radius=8,
-            bgcolor="#F8FAFC",
+            bgcolor=AppSettings.COLOR_SURFACE_ALT,
             shadow=ft.BoxShadow(color=ft.Colors.BLACK_12, blur_radius=8, offset=ft.Offset(0, 3)),
         )
 
@@ -332,7 +332,7 @@ class ExportModule:
                 spacing=8,
             ),
             padding=ft.Padding(8, 6, 8, 6),
-            bgcolor="#F1F5F9",
+            bgcolor=AppSettings.COLOR_SURFACE_MUTED,
             border_radius=8,
         )
 
@@ -359,14 +359,15 @@ class ExportModule:
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
             ),
             padding=8,
-            border=create_border(1, "#E2E8F0"),
+            border=create_border(1, AppSettings.COLOR_BORDER),
             border_radius=8,
-            bgcolor="#FFFFFF",
+            bgcolor=AppSettings.COLOR_CONTENT,
             shadow=ft.BoxShadow(color=ft.Colors.BLACK_12, blur_radius=6, offset=ft.Offset(0, 2)),
         )
 
     def build_table(self):
         rows = self.report["rows"] if self.report else []
+        pending_count = self.report.get("pending_approval_count", 0) if self.report else 0
         if not rows:
             body = [
                 ft.Container(
@@ -380,6 +381,31 @@ class ExportModule:
             content=ft.Column(
                 controls=[
                     ft.Text("DETALLE DE FACTURACION", size=12, weight=ft.FontWeight.BOLD, color=AppSettings.COLOR_TEXT_MUTED),
+                    ft.Container(
+                        content=ft.Row(
+                            controls=[
+                                ft.Icon(
+                                    ft.Icons.WARNING_AMBER_ROUNDED,
+                                    color=AppSettings.COLOR_TIMELINE_CLEANUP_BORDER,
+                                    size=18,
+                                ),
+                                ft.Text(
+                                    f"Hay {pending_count} modificacion(es) pendiente(s) de aprobacion en este periodo. "
+                                    "La facturacion muestra exclusivamente los datos aprobados.",
+                                    size=12,
+                                    color=AppSettings.COLOR_TEXT_MAIN,
+                                    weight=ft.FontWeight.W_600,
+                                    expand=True,
+                                ),
+                            ],
+                            spacing=8,
+                        ),
+                        padding=ft.Padding(10, 8, 10, 8),
+                        bgcolor=AppSettings.COLOR_DAY_WARNING_BG,
+                        border=create_border(1, AppSettings.COLOR_TIMELINE_CLEANUP_BORDER),
+                        border_radius=8,
+                        visible=pending_count > 0,
+                    ),
                     self.build_table_header(),
                     self.build_total_footer(),
                     ft.Column(controls=body, spacing=6, height=280, scroll=ft.ScrollMode.AUTO),

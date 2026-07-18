@@ -10,7 +10,11 @@ def _optional_filter(filters, key):
 
 @with_db_session
 def fetch_billing_rows(conn, filters):
-    conditions = ["r.fecha BETWEEN ? AND ?", "r.deleted_at IS NULL"]
+    conditions = [
+        "r.fecha BETWEEN ? AND ?",
+        "r.deleted_at IS NULL",
+        "COALESCE(r.estado_aprobacion, 'confirmada') = 'confirmada'",
+    ]
     params = [filters["date_from"], filters["date_to"]]
 
     filter_map = [
@@ -52,13 +56,13 @@ def fetch_billing_rows(conn, filters):
             resp.nombre AS responsable_nombre,
             r.solicitante_id,
             sol.nombre AS solicitante_nombre,
-            r.evento_id,
+            COALESCE(json_extract(mp.valores_anteriores, '$.evento_id'), r.evento_id) AS evento_id,
             te.codigo AS evento_codigo,
             te.nombre AS evento_nombre,
             te.categoria AS evento_categoria,
             e.id AS espacio_id,
             e.nombre AS espacio_nombre,
-            r.pax,
+            COALESCE(json_extract(mp.valores_anteriores, '$.pax'), r.pax) AS pax,
             r.comentarios_excepcion,
             COALESCE(SUM(CASE WHEN f.tipo_linea = 'servicio' THEN f.total ELSE 0 END), 0) AS total_servicio,
             COALESCE(SUM(CASE WHEN f.tipo_linea = 'extra' THEN f.total ELSE 0 END), 0) AS total_extras,
@@ -72,10 +76,15 @@ def fetch_billing_rows(conn, filters):
                 '; '
             ), '') AS extras_detalle
         FROM reservas r
+        LEFT JOIN modificaciones_pendientes mp
+            ON mp.reserva_id = r.id
+           AND mp.estado = 'pendiente'
+           AND mp.deleted_at IS NULL
         JOIN departamentos d ON d.codigo = r.departamento_codigo
         JOIN responsables resp ON resp.codigo = r.responsable_codigo
         LEFT JOIN personas sol ON sol.id = r.solicitante_id
-        JOIN tipos_eventos te ON te.id = r.evento_id
+        JOIN tipos_eventos te
+          ON te.id = COALESCE(json_extract(mp.valores_anteriores, '$.evento_id'), r.evento_id)
         JOIN espacios e ON e.id = r.espacio_id
         LEFT JOIN facturacion f
             ON f.reserva_id = r.id
@@ -90,19 +99,32 @@ def fetch_billing_rows(conn, filters):
             resp.nombre,
             r.solicitante_id,
             sol.nombre,
-            r.evento_id,
+            COALESCE(json_extract(mp.valores_anteriores, '$.evento_id'), r.evento_id),
             te.codigo,
             te.nombre,
             te.categoria,
             e.id,
             e.nombre,
-            r.pax,
+            COALESCE(json_extract(mp.valores_anteriores, '$.pax'), r.pax),
             r.comentarios_excepcion
         ORDER BY r.fecha, d.nombre, te.nombre, r.id
         """,
         params,
     ).fetchall()
     return [dict(row) for row in rows]
+
+
+@with_db_session
+def fetch_pending_count_for_period(conn, date_from, date_to):
+    row = conn.execute(
+        """SELECT COUNT(*) AS total
+           FROM modificaciones_pendientes
+           WHERE fecha_reserva BETWEEN ? AND ?
+             AND estado = 'pendiente'
+             AND deleted_at IS NULL""",
+        (date_from, date_to),
+    ).fetchone()
+    return row["total"] if row else 0
 
 
 @with_db_session

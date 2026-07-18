@@ -9,6 +9,11 @@ class AppSettings:
     # --- PALETA DE COLORES (Estilo SaaS + Corporativo) ---
     COLOR_BG = "#F4F7F6"          # Fondo general (Gris muy claro)
     COLOR_CONTENT = "#FFFFFF"     # Fondo del área principal de contenido
+    COLOR_SURFACE_ALT = "#F8FAFC"
+    COLOR_SURFACE_MUTED = "#F1F5F9"
+    COLOR_BORDER = "#E2E8F0"
+    COLOR_TEXT_SUBTLE = "#94A3B8"
+    COLOR_SHADOW = "#1E293B22"
     COLOR_SIDEBAR = "#0A192F"     # Menú lateral (Azul muy oscuro)
     
     # Colores de Marca
@@ -36,4 +41,8 @@ class AppSettings:
     COLOR_TIMELINE_CLEANUP_BG = "#FEFCE8"
     COLOR_TIMELINE_CLEANUP_BORDER = "#F59E0B"
     COLOR_TIMELINE_HOVER_BG = "#EFF6FF"
+    COLOR_DAY_EMPTY = "#FFFFFF"
+    COLOR_DAY_SUCCESS_BG = "#F0FDF4"
+    COLOR_DAY_WARNING_BG = "#FEFCE8"
+    COLOR_DAY_DANGER_BG = "#FEF2F2"
 

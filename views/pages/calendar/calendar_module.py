@@ -25,10 +25,10 @@ class CalendarModule:
         self.container = ft.Container(
             width=900,
             height=600,
-            bgcolor="white",
+            bgcolor=AppSettings.COLOR_CONTENT,
             padding=18,
             border_radius=20,
-            border=create_border(1, "#E2E8F0"),
+            border=create_border(1, AppSettings.COLOR_BORDER),
             shadow=ft.BoxShadow(
                 color=ft.Colors.BLACK_26,
                 blur_radius=50,
@@ -65,20 +65,20 @@ class CalendarModule:
         return calendar_service.fetch_month_reservation_summaries(year, month)
 
     def get_day_style(self, reservations_count, pax_total):
-        background = "white"
+        background = AppSettings.COLOR_DAY_EMPTY
         text_color = AppSettings.COLOR_TEXT_MAIN
-        border = create_border(1, "#E2E8F0")
+        border = create_border(1, AppSettings.COLOR_BORDER)
 
         if reservations_count >= 3 or pax_total > 80:
-            background = "#FEF2F2"
+            background = AppSettings.COLOR_DAY_DANGER_BG
             text_color = AppSettings.COLOR_DANGER
             border = create_border(2, AppSettings.COLOR_DANGER)
         elif reservations_count == 2:
-            background = "#FEFCE8"
+            background = AppSettings.COLOR_DAY_WARNING_BG
             text_color = AppSettings.COLOR_WARNING
             border = create_border(2, AppSettings.COLOR_WARNING)
         elif reservations_count == 1:
-            background = "#F0FDF4"
+            background = AppSettings.COLOR_DAY_SUCCESS_BG
             text_color = AppSettings.COLOR_SUCCESS
             border = create_border(2, AppSettings.COLOR_SUCCESS)
 

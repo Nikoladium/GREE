@@ -34,3 +34,10 @@ build/
 # --- Logs ---
 *.log
 *log*.txt
+
+# --- Archivos temporales / obsoletos ---
+icon_audit_preview/
+exports/
+task_progress.md
+plan_mejoras_y_permisos.md
+data/sync_simulation/

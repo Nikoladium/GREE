@@ -46,8 +46,8 @@ def create_extras_container():
     return ft.Container(
         width=612,
         padding=10,
-        border=create_border(1, "#E2E8F0"),
+        border=create_border(1, AppSettings.COLOR_BORDER),
         border_radius=8,
-        bgcolor="#F8FAFC",
+        bgcolor=AppSettings.COLOR_SURFACE_ALT,
         visible=False,
     )

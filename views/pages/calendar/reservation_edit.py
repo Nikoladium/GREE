@@ -20,6 +20,8 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
     selected_extra_ids = {row["extra_id"] for row in reservation_extras}
     confirm_state = {"armed": False}
 
+    fuera_de_ventana = reservation_rules.is_outside_time_window(day_date)
+
     controls = create_reservation_controls(
         module,
         departments,
@@ -74,6 +76,26 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
     
     controls["intolerances_grid"].width = 350
     controls["extras_container"].width = 350
+
+    price_fields_notice = ft.Container(visible=False)
+    if fuera_de_ventana:
+        controls["pax_field"].disabled = True
+        controls["event_dropdown"].disabled = True
+        for _, checkbox in controls["extra_fields"]:
+            checkbox.disabled = True
+
+        price_fields_notice = ft.Container(
+            content=ft.Text(
+                "Los campos de precio no se pueden modificar para reservas anteriores a la semana pasada",
+                size=11,
+                color=AppSettings.COLOR_TEXT_MUTED,
+                italic=True,
+                text_align=ft.TextAlign.CENTER,
+            ),
+            width=350,
+            padding=ft.Padding(8, 2, 8, 2),
+            alignment=ft.Alignment(0, 0),
+        )
 
     edit_title = ft.Container(
         content=ft.Column(
@@ -140,7 +162,7 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                     ft.Container(height=10),
                     # Cuadrante 3: Organiza
                     ft.Row(
@@ -160,7 +182,7 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
                     controls["responsible_dropdown"],
                     controls["requester_dropdown"],
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                 ],
                 width=350,
                 spacing=8,
@@ -168,7 +190,7 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
             ),
             
             # Divisor Vertical
-            ft.VerticalDivider(width=1, color="#E2E8F0"),
+            ft.VerticalDivider(width=1, color=AppSettings.COLOR_BORDER),
             
             # Columna Derecha (Servicio + Intolerancias + Comentarios)
             ft.Column(
@@ -192,8 +214,9 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
                         spacing=12,
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
+                    price_fields_notice,
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                     ft.Container(height=10),
                     # Cuadrante 4: Extras, Intolerancias y Comentarios
                     ft.Row(
@@ -214,7 +237,7 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
                     controls["intolerances_grid"],
                     controls["comments_field"],
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                 ],
                 width=350,
                 spacing=8,
@@ -361,6 +384,11 @@ def render_reservation_editor_dialog(module, day_date, reservation, reservation_
                         content=ft.Row([ft.Icon(ft.Icons.DELETE_OUTLINE, size=20), ft.Text("Cancelar reserva")]),
                         bgcolor=AppSettings.COLOR_DANGER,
                         color="white",
+                        disabled=fuera_de_ventana,
+                        tooltip=(
+                            "No se puede cancelar una reserva fuera de plazo"
+                            if fuera_de_ventana else None
+                        ),
                         style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=8), padding=14),
                         on_click=show_cancel_confirmation,
                     ),

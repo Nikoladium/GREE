@@ -1,8 +1,57 @@
+from datetime import date, datetime, timedelta
+
 from utils.row_utils import as_dict, row_value
 
 OPENING_MINUTES = 8 * 60
 CLOSING_MINUTES = 22 * 60
-CLEANUP_MINUTES = 120
+CLEANUP_MINUTES = 60
+
+
+def normalize_date(value):
+    if isinstance(value, date):
+        return value
+    return date.fromisoformat(str(value))
+
+
+def earliest_allowed_date(today=None):
+    """Primer dia permitido: lunes de la semana anterior."""
+    today = today or date.today()
+    return today - timedelta(days=today.weekday() + 7)
+
+
+def is_outside_time_window(day_date, today=None):
+    return normalize_date(day_date) < earliest_allowed_date(today)
+
+
+def requires_financial_approval(
+    day_date,
+    start_time,
+    role,
+    action,
+    today=None,
+    current_minutes=None,
+):
+    """Decide si una accion economica debe aprobarla el otro equipo."""
+    today = today or date.today()
+    reservation_date = normalize_date(day_date)
+
+    if action == "creacion" and role == "admin_cafeteria":
+        if reservation_date == today - timedelta(days=1):
+            return False
+
+    if reservation_date < today:
+        return True
+    if reservation_date > today:
+        return (
+            action == "creacion"
+            and reservation_date == today + timedelta(days=1)
+            and role != "admin_cafeteria"
+        )
+
+    if current_minutes is None:
+        now = datetime.now()
+        current_minutes = now.hour * 60 + now.minute
+    return parse_time_to_minutes(start_time) < current_minutes
 
 
 def parse_time_to_minutes(value):
@@ -216,7 +265,7 @@ def validate_reservation(
     ):
         return {
             "ok": False,
-            "message": "Ese espacio no esta disponible en esa franja o en las 2 horas posteriores.",
+            "message": "Ese espacio no esta disponible en esa franja o en la hora posterior.",
         }
 
     return {

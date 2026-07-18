@@ -1,10 +1,13 @@
+from datetime import timedelta
+
 import flet as ft
 
 from config.settings import AppSettings
-from services import reservation_service
+from models.pending_modifications_repository import fetch_pending_reservation_ids
+from services import reservation_rules, reservation_service
 from services.reservation_rules import parse_time_to_minutes
 from utils.row_utils import as_dict
-from views.pages.calendar.ui_helpers import create_border, format_minutes
+from views.pages.calendar.ui_helpers import create_border, create_icon_button, format_minutes
 
 
 def create_busy_tooltip(context):
@@ -73,6 +76,11 @@ def get_day_segments(module, reservations, space_id, day_date):
 def render_day(module, day_date):
     spaces = module.get_spaces()
     reservations = module.get_day_reservations(day_date)
+    creation_blocked = reservation_rules.is_outside_time_window(day_date)
+    try:
+        pending_reservation_ids = fetch_pending_reservation_ids()
+    except Exception:
+        pending_reservation_ids = set()
     hours = list(range(8, 22))
 
     formatted_date = day_date.strftime("%d/%m/%Y")
@@ -83,8 +91,8 @@ def render_day(module, day_date):
     popover_card = ft.Container(
         content=popover_content,
         width=None,
-        bgcolor="#F8FAFC",
-        border=create_border(1, "#E2E8F0"),
+        bgcolor=AppSettings.COLOR_SURFACE_ALT,
+        border=create_border(1, AppSettings.COLOR_BORDER),
         border_radius=12,
         padding=ft.Padding(16, 12, 16, 12),
         height=84,
@@ -136,8 +144,8 @@ def render_day(module, day_date):
                 ),
                 ft.Row(
                     controls=[
-                        ft.Icon(ft.Icons.ROOM, color=AppSettings.COLOR_PRIMARY, size=14),
-                        ft.Text(reservation['espacio_nombre'], size=11, color=AppSettings.COLOR_TEXT_MUTED),
+                        ft.Icon(ft.Icons.PEOPLE, color=AppSettings.COLOR_TEXT_MUTED, size=14),
+                        ft.Text(f"{reservation['pax']} pax", size=11, color=AppSettings.COLOR_TEXT_MAIN),
                     ],
                     spacing=4,
                 ),
@@ -163,8 +171,8 @@ def render_day(module, day_date):
                 ),
                 ft.Row(
                     controls=[
-                        ft.Icon(ft.Icons.PEOPLE, color=AppSettings.COLOR_TEXT_MUTED, size=14),
-                        ft.Text(f"{reservation['pax']} pax", size=11, color=AppSettings.COLOR_TEXT_MAIN),
+                        ft.Icon(ft.Icons.ROOM, color=AppSettings.COLOR_PRIMARY, size=14),
+                        ft.Text(reservation['espacio_nombre'], size=11, color=AppSettings.COLOR_TEXT_MUTED),
                     ],
                     spacing=4,
                 ),
@@ -243,14 +251,32 @@ def render_day(module, day_date):
 
     header = ft.Row(
         controls=[
-            module.create_back_button(),
-            ft.Text(
-                formatted_date, 
-                size=24, 
-                weight=ft.FontWeight.W_800, 
-                color=AppSettings.COLOR_TEXT_MAIN, 
-                text_align=ft.TextAlign.CENTER, 
-                expand=True
+            ft.Container(width=40),
+            ft.Row(
+                controls=[
+                    create_icon_button(
+                        ft.Icons.CHEVRON_LEFT,
+                        "Día anterior",
+                        lambda e: module.open_day(day_date - timedelta(days=1)),
+                    ),
+                    ft.Text(
+                        formatted_date,
+                        size=24,
+                        weight=ft.FontWeight.W_800,
+                        color=AppSettings.COLOR_TEXT_MAIN,
+                        text_align=ft.TextAlign.CENTER,
+                        width=180,
+                    ),
+                    create_icon_button(
+                        ft.Icons.CHEVRON_RIGHT,
+                        "Día siguiente",
+                        lambda e: module.open_day(day_date + timedelta(days=1)),
+                    ),
+                ],
+                spacing=8,
+                alignment=ft.MainAxisAlignment.CENTER,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                expand=True,
             ),
             module.create_close_button(lambda e: module.open_calendar(), "Cerrar y volver al calendario"),
         ],
@@ -302,13 +328,18 @@ def render_day(module, day_date):
                     cell_start_time = current
                     
                     # Plus icon for hover
-                    plus_icon = ft.Icon(ft.Icons.ADD, color="#059669", size=18, visible=False)
+                    plus_icon = ft.Icon(
+                        ft.Icons.ADD,
+                        color="#059669",
+                        size=18,
+                        visible=False,
+                    )
                     
                     def make_on_hover(p_icon):
                         def on_hover(e):
                             is_hovered = (e.data == "true" or e.data is True)
                             e.control.bgcolor = AppSettings.COLOR_TIMELINE_HOVER_BG if is_hovered else ft.Colors.TRANSPARENT
-                            p_icon.visible = is_hovered
+                            p_icon.visible = not creation_blocked and is_hovered
                             e.control.update()
                         return on_hover
 
@@ -320,10 +351,17 @@ def render_day(module, day_date):
                             border=ft.Border(right=ft.BorderSide(1, AppSettings.COLOR_GRID_LINE)) if (cell_end % 60 == 0 and cell_end < 22 * 60) else None,
                             expand=cell_duration,
                             height=44,
-                            tooltip=f"{format_minutes(cell_start_time)}-{format_minutes(cell_end)}",
-                            on_click=lambda e, selected_start=cell_start_time, selected_space=space: module.open_reservation_form(day_date, selected_space, selected_start),
+                            tooltip=(
+                                "No se puede crear una reserva fuera de plazo"
+                                if creation_blocked
+                                else f"{format_minutes(cell_start_time)}-{format_minutes(cell_end)}"
+                            ),
+                            on_click=(
+                                None if creation_blocked
+                                else lambda e, selected_start=cell_start_time, selected_space=space: module.open_reservation_form(day_date, selected_space, selected_start)
+                            ),
                             on_hover=make_on_hover(plus_icon),
-                            ink=True,
+                            ink=not creation_blocked,
                         )
                     )
                     current = cell_end
@@ -337,26 +375,28 @@ def render_day(module, day_date):
                 
                 is_event = (segment["type"] == "event")
                 is_cleanup = (segment["type"] == "cleanup")
+                has_pending_modification = is_event and res_id in pending_reservation_ids
                 
                 # Default style (isolated segment)
                 border_radius = ft.BorderRadius.all(6)
                 margin = ft.Margin(2, 4, 2, 4)
                 
                 if is_event:
-                    bgcolor = "#FEE2E2" # Soft pastel red
-                    left_border_color = "#EF4444"
+                    bgcolor = AppSettings.COLOR_TIMELINE_EVENT_BG
+                    left_border_color = ft.Colors.ORANGE if has_pending_modification else AppSettings.COLOR_TIMELINE_EVENT_BORDER
+                    subtle_border_color = "#F59E0B33" if has_pending_modification else left_border_color + "33"
                     border_radius = ft.BorderRadius.only(top_left=6, bottom_left=6) if has_next_same else ft.BorderRadius.all(6)
                     margin = ft.Margin(2, 4, 0, 4) if has_next_same else ft.Margin(2, 4, 2, 4)
                     
                     border = ft.Border(
-                        left=ft.BorderSide(4, left_border_color),
-                        top=ft.BorderSide(1, left_border_color + "33"),
-                        right=ft.BorderSide(0 if has_next_same else 1, left_border_color + "33"),
-                        bottom=ft.BorderSide(1, left_border_color + "33"),
+                        left=ft.BorderSide(6 if has_pending_modification else 4, left_border_color),
+                        top=ft.BorderSide(1, subtle_border_color),
+                        right=ft.BorderSide(0 if has_next_same else 1, subtle_border_color),
+                        bottom=ft.BorderSide(1, subtle_border_color),
                     )
                 else:
-                    bgcolor = "#FEF3C7" # Soft pastel orange
-                    left_border_color = "#F59E0B"
+                    bgcolor = AppSettings.COLOR_TIMELINE_CLEANUP_BG
+                    left_border_color = AppSettings.COLOR_TIMELINE_CLEANUP_BORDER
                     border_radius = ft.BorderRadius.only(top_right=6, bottom_right=6) if has_prev_same else ft.BorderRadius.all(6)
                     margin = ft.Margin(0, 4, 2, 4) if has_prev_same else ft.Margin(2, 4, 2, 4)
                     
@@ -371,6 +411,11 @@ def render_day(module, day_date):
                 
                 timeline_cells.append(
                     ft.Container(
+                        content=ft.Icon(
+                            ft.Icons.HOURGLASS_EMPTY,
+                            color=ft.Colors.ORANGE,
+                            size=17,
+                        ) if has_pending_modification else None,
                         bgcolor=bgcolor,
                         border=border,
                         border_radius=border_radius,
@@ -395,17 +440,22 @@ def render_day(module, day_date):
                         style=ft.ButtonStyle(
                             color=AppSettings.COLOR_TEXT_MAIN,
                             bgcolor={
-                                ft.ControlState.HOVERED: "#F1F5F9",
+                                ft.ControlState.HOVERED: AppSettings.COLOR_SURFACE_MUTED,
                                 ft.ControlState.DEFAULT: ft.Colors.TRANSPARENT,
                             },
                             alignment=ft.Alignment(-1, 0),
                             shape=ft.RoundedRectangleBorder(radius=8),
                         ),
+                        disabled=creation_blocked,
+                        tooltip=(
+                            "No se puede crear una reserva fuera de plazo"
+                            if creation_blocked else None
+                        ),
                         on_click=lambda e, selected_space=space: module.open_reservation_form(day_date, selected_space, 8 * 60),
                     ),
                     ft.Container(
                         content=ft.Row(controls=timeline_cells, spacing=0, expand=True),
-                        bgcolor="#F8FAFC",
+                        bgcolor=AppSettings.COLOR_SURFACE_ALT,
                         border=create_border(1, AppSettings.COLOR_GRID_LINE),
                         border_radius=8,
                         clip_behavior=ft.ClipBehavior.HARD_EDGE,
@@ -431,4 +481,3 @@ def render_day(module, day_date):
     )
 
     return main_column
-

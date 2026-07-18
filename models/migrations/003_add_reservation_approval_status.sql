@@ -1,0 +1,3 @@
+-- La columna estado_aprobacion se incorpora de forma idempotente mediante
+-- models.database._ensure_legacy_columns, ya que las migraciones se ejecutan
+-- en cada arranque y SQLite no admite ADD COLUMN IF NOT EXISTS.

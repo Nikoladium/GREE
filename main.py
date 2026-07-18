@@ -1,5 +1,10 @@
 import flet as ft
+from config.device_identity import get_pc_display_name
 from config.settings import AppSettings
+from config.theme_manager import get_current_theme, initialize_theme
+
+initialize_theme()
+
 from views.main_layout import MainLayout
 from models.database import init_db
 import os
@@ -28,8 +33,12 @@ def main(page: ft.Page):
     page.on_error = handle_exception
 
     # 1. Configuración de la ventana
-    page.title = AppSettings.APP_TITLE
-    page.window.icon = r"C:\GREE\assets\icono_escritorio_GREE_v3_transparente.ico"
+    page.title = f"{AppSettings.APP_TITLE} - {get_pc_display_name()}"
+    if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
+        _icon_base = sys._MEIPASS
+    else:
+        _icon_base = os.path.dirname(os.path.abspath(__file__))
+    page.window.icon = os.path.join(_icon_base, "assets", "icono_escritorio_GREE_v3_transparente.ico")
     page.window.width = AppSettings.WINDOW_WIDTH
     page.window.height = AppSettings.WINDOW_HEIGHT
     page.window.min_width = AppSettings.WINDOW_MIN_WIDTH
@@ -39,7 +48,11 @@ def main(page: ft.Page):
     # 2. Estilos globales de la página
     page.bgcolor = AppSettings.COLOR_BG
     page.padding = 0  # El padding lo maneja nuestro MainLayout
-    page.theme_mode = ft.ThemeMode.LIGHT  # Forzamos modo claro
+    page.theme = ft.Theme(color_scheme_seed="#004B93")
+    page.dark_theme = ft.Theme(color_scheme_seed="#18A77B")
+    page.theme_mode = (
+        ft.ThemeMode.DARK if get_current_theme() == "dark" else ft.ThemeMode.LIGHT
+    )
     
     # 3. Inicializar la vista principal
     app_layout = MainLayout(page)

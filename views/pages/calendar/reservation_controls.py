@@ -75,6 +75,11 @@ def create_intolerances_grid(module, intolerances, intolerance_fields, selected_
         intolerance_field = ft.TextField(
             value=str(selected_counts.get(intolerance["id"], "")),
             hint_text="0",
+            hint_style=ft.TextStyle(color=AppSettings.COLOR_TEXT_SUBTLE),
+            color=AppSettings.COLOR_TEXT_MAIN,
+            bgcolor=AppSettings.COLOR_CONTENT,
+            border_color=AppSettings.COLOR_BORDER,
+            focused_border_color=AppSettings.COLOR_ESIC_BLUE,
             width=58,
             dense=True,
             text_align=ft.TextAlign.RIGHT,
@@ -99,8 +104,12 @@ def create_intolerances_grid(module, intolerances, intolerance_fields, selected_
                 content=intolerance_row,
                 padding=6,
                 border_radius=6,
-                bgcolor="#FEFCE8" if is_highlighted else None,
-                border=create_border(1, "#FDE68A") if is_highlighted else None,
+                bgcolor=AppSettings.COLOR_DAY_WARNING_BG if is_highlighted else None,
+                border=(
+                    create_border(1, AppSettings.COLOR_TIMELINE_CLEANUP_BORDER)
+                    if is_highlighted
+                    else None
+                ),
             )
         )
 
@@ -121,9 +130,9 @@ def create_intolerances_grid(module, intolerances, intolerance_fields, selected_
         ),
         width=640,
         padding=10,
-        border=create_border(1, "#E2E8F0"),
+        border=create_border(1, AppSettings.COLOR_BORDER),
         border_radius=8,
-        bgcolor="#F8FAFC",
+        bgcolor=AppSettings.COLOR_SURFACE_ALT,
         visible=visible,
     )
 

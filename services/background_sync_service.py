@@ -56,7 +56,7 @@ def _run_sync(reason):
             _running = False
 
 
-def schedule_sync(reason):
+def schedule_sync(reason, delay=None):
     """Programa una sincronizacion no bloqueante.
 
     La operacion local ya debe estar guardada antes de llamar a esta funcion.
@@ -68,7 +68,8 @@ def schedule_sync(reason):
         _set_status("disabled", reason)
         return
 
-    delay = float(os.getenv("AUTO_SYNC_DELAY_SECONDS", "1.5"))
+    if delay is None:
+        delay = float(os.getenv("AUTO_SYNC_DELAY_SECONDS", "1.5"))
     with _lock:
         if _timer is not None:
             _timer.cancel()

@@ -7,12 +7,23 @@ import urllib.parse
 from services.sync_service import SyncError
 
 from config.settings import AppSettings
-from services import sync_service
+from config.device_identity import get_pc_role
+from config.theme_manager import get_current_theme, save_theme
+from models.database import DEVICE_ID
+from models.pending_modifications_repository import (
+    approve_modification,
+    fetch_pending_for_other_role,
+    postpone_modification,
+    reject_modification,
+)
+from services import background_sync_service, sync_service
+from views.components.pending_approval_dialog import show_pending_approvals_dialog
 from views.components.sidebar import create_sidebar
 from views.pages.calendar_page import create_calendar_page
 from views.pages.departments_page import create_departments_page
 from views.pages.events_page import create_events_page
 from views.pages.export_page import create_export_page
+from views.pages.history_page import create_history_page
 
 
 def safe_print(*args, **kwargs):
@@ -52,6 +63,7 @@ class MainLayout:
         super().__init__()
         self.page = page
         self.active_route = "calendario"
+        self.pc_role = get_pc_role()
         self._is_syncing = False
 
         self.sync_status_icon = ft.ProgressRing(
@@ -137,10 +149,25 @@ class MainLayout:
         return create_sidebar(
             on_nav_change=self.handle_nav_change,
             on_sync_click=lambda: self.handle_sync(manual=True),
+            on_theme_toggle=self.handle_theme_toggle,
+            theme_name=get_current_theme(),
             active_route=self.active_route,
             sync_status_control=self.sync_indicator,
             sync_button=self.sync_button,
         )
+
+    def handle_theme_toggle(self):
+        """Alterna y persiste el tema, reconstruyendo la vista activa."""
+        new_theme = "dark" if get_current_theme() == "light" else "light"
+        save_theme(new_theme)
+        self.page.theme_mode = (
+            ft.ThemeMode.DARK if new_theme == "dark" else ft.ThemeMode.LIGHT
+        )
+        self.page.bgcolor = AppSettings.COLOR_BG
+        self.content_area.bgcolor = AppSettings.COLOR_BG
+        self.sidebar = self._build_sidebar()
+        self.main_row.controls[0] = self.sidebar
+        self.handle_nav_change(self.active_route)
 
     def _refresh_page(self):
         try:
@@ -188,6 +215,8 @@ class MainLayout:
             self.change_view(create_departments_page())
         elif route == "exportar":
             self.change_view(create_export_page())
+        elif route == "/historial":
+            self.change_view(create_history_page())
         else:
             self.change_view(
                 ft.Text(
@@ -202,6 +231,41 @@ class MainLayout:
         """Cambia el contenido de la zona central."""
         self.content_area.content = new_view_control
         self._refresh_page()
+
+    def _handle_pending_action(self, modification_id, action):
+        """Persiste la accion elegida en el dialogo de aprobaciones."""
+        if action == "aprobada":
+            approve_modification(modification_id, DEVICE_ID, self.pc_role)
+            background_sync_service.schedule_sync(
+                "aprobar_modificacion",
+                delay=0,
+            )
+        elif action == "rechazada":
+            reject_modification(modification_id, DEVICE_ID, self.pc_role)
+            background_sync_service.schedule_sync(
+                "rechazar_modificacion",
+                delay=0,
+            )
+        elif action == "pendiente":
+            postpone_modification(modification_id, self.pc_role)
+
+        if action in ("aprobada", "rechazada") and self.active_route == "calendario":
+            self.change_view(create_calendar_page())
+
+    def _show_pending_approvals(self):
+        """Muestra las modificaciones pendientes creadas por el otro rol."""
+        pending_items = fetch_pending_for_other_role(self.pc_role)
+        if pending_items:
+            show_pending_approvals_dialog(
+                self.page,
+                pending_items,
+                self._handle_pending_action,
+                on_close_callback=self._refresh_after_pending_dialog,
+            )
+
+    def _refresh_after_pending_dialog(self):
+        if self.active_route == "calendario":
+            self.change_view(create_calendar_page())
 
     def handle_sync(self, manual=False):
         """Descarga de la nube y sube cambios locales en segundo plano."""
@@ -299,6 +363,8 @@ class MainLayout:
                     self._hide_sync_indicator()
                 else:
                     self._hide_sync_indicator()
+
+                self._show_pending_approvals()
 
                 # Liberar estado y habilitar botón al final
                 self._is_syncing = False

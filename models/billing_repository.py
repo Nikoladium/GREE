@@ -1,8 +1,8 @@
 from models.database import DEVICE_ID, new_sync_id, utc_now_sql, with_db_session
 
 
-@with_db_session
-def replace_facturacion_for_reservation(conn, reservation_id, department_code, lines):
+def replace_facturacion_in_session(conn, reservation_id, department_code, lines):
+    """Reemplaza la facturacion usando una conexion/transaccion existente."""
     conn.execute(
         f"""
         UPDATE facturacion
@@ -51,6 +51,11 @@ def replace_facturacion_for_reservation(conn, reservation_id, department_code, l
                 DEVICE_ID,
             ),
         )
+
+
+@with_db_session
+def replace_facturacion_for_reservation(conn, reservation_id, department_code, lines):
+    replace_facturacion_in_session(conn, reservation_id, department_code, lines)
 
 
 @with_db_session

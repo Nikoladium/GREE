@@ -174,6 +174,7 @@ def _ensure_sync_columns(cursor):
         "reservas": {
             "sync_id": "TEXT",
             "solicitante_sync_id": "TEXT",
+            "estado_aprobacion": "TEXT NOT NULL DEFAULT 'confirmada'",
             "created_at": "TEXT",
             "updated_at": "TEXT",
             "deleted_at": "TEXT",
@@ -203,6 +204,13 @@ def _ensure_sync_columns(cursor):
             "deleted_at": "TEXT",
             "source_device_id": "TEXT",
         },
+        "modificaciones_pendientes": {
+            "sync_id": "TEXT",
+            "created_at": "TEXT",
+            "updated_at": "TEXT",
+            "deleted_at": "TEXT",
+            "source_device_id": "TEXT",
+        },
     }
     for table_name, columns in sync_columns.items():
         for column_name, column_sql in columns.items():
@@ -217,6 +225,7 @@ def _backfill_sync_metadata(cursor):
         "facturacion",
         "reserva_intolerancias",
         "reserva_evento_extras",
+        "modificaciones_pendientes",
     ]
     for table_name in sync_tables:
         rows = cursor.execute(
@@ -310,6 +319,7 @@ def _ensure_sync_indexes(cursor):
         "facturacion",
         "reserva_intolerancias",
         "reserva_evento_extras",
+        "modificaciones_pendientes",
     ):
         cursor.execute(
             f"""
@@ -357,6 +367,7 @@ def _ensure_legacy_columns(cursor):
         },
         "reservas": {
             "solicitante_id": "INTEGER",
+            "estado_aprobacion": "TEXT NOT NULL DEFAULT 'confirmada'",
         },
         "facturacion": {
             "concepto": "TEXT",

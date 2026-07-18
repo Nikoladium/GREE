@@ -1,4 +1,5 @@
 import flet as ft
+from config.device_identity import get_pc_display_name
 from config.settings import AppSettings
 import os
 import sys
@@ -6,13 +7,15 @@ import sys
 def get_asset_path(filename):
     if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
         return os.path.join(sys._MEIPASS, "assets", filename)
-    return os.path.join("C:\\GREE\\assets", filename)
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", filename)
 
 
 class Sidebar(ft.Container):
-    def __init__(self, on_nav_change, on_sync_click=None, active_route="calendario", sync_status_control=None, sync_button=None):
+    def __init__(self, on_nav_change, on_sync_click=None, on_theme_toggle=None, theme_name="light", active_route="calendario", sync_status_control=None, sync_button=None):
         self.on_nav_change = on_nav_change
         self.on_sync_click = on_sync_click
+        self.on_theme_toggle = on_theme_toggle
+        self.theme_name = theme_name
         self.active_route = active_route
         self.sync_status_control = sync_status_control
         self.sync_button = sync_button
@@ -68,6 +71,7 @@ class Sidebar(ft.Container):
         self.nav_buttons["eventos"] = self.create_nav_button(ft.Icons.RESTAURANT_ROUNDED, "SERVICIOS", "eventos")
         self.nav_buttons["departamentos"] = self.create_nav_button(ft.Icons.BUSINESS_ROUNDED, "DEPARTAMENTOS", "departamentos")
         self.nav_buttons["exportar"] = self.create_nav_button(ft.Icons.RECEIPT_LONG_ROUNDED, "FACTURACIÓN", "exportar")
+        self.nav_buttons["/historial"] = self.create_nav_button(ft.Icons.HISTORY, "HISTORIAL", "/historial")
 
         self.content = ft.Column(
             controls=[
@@ -90,8 +94,46 @@ class Sidebar(ft.Container):
                 self.nav_buttons["eventos"],
                 self.nav_buttons["departamentos"],
                 self.nav_buttons["exportar"],
+                self.nav_buttons["/historial"],
                 # Espaciador flexible abajo
                 ft.Container(expand=True),
+                ft.Container(
+                    content=ft.TextButton(
+                        content=ft.Row(
+                            controls=[
+                                ft.Icon(
+                                    ft.Icons.DARK_MODE_OUTLINED if self.theme_name == "light" else ft.Icons.LIGHT_MODE_OUTLINED,
+                                    size=18,
+                                ),
+                                ft.Text(
+                                    "Modo oscuro" if self.theme_name == "light" else "Modo claro",
+                                    size=13,
+                                    weight=ft.FontWeight.W_600,
+                                ),
+                            ],
+                            spacing=8,
+                            alignment=ft.MainAxisAlignment.CENTER,
+                        ),
+                        width=220,
+                        height=40,
+                        style=ft.ButtonStyle(color="#A7F3D0"),
+                        on_click=lambda e: self.on_theme_toggle() if self.on_theme_toggle else None,
+                    ),
+                    alignment=ft.Alignment(0, 0),
+                    width=260,
+                ),
+                ft.Container(
+                    content=ft.Text(
+                        f"EQUIPO: {get_pc_display_name().upper()}",
+                        size=11,
+                        color="#94A3B8",
+                        weight=ft.FontWeight.W_600,
+                        text_align=ft.TextAlign.CENTER,
+                    ),
+                    alignment=ft.Alignment(0, 0),
+                    width=260,
+                    padding=ft.Padding(10, 4, 10, 8),
+                ),
                 ft.Container(
                     content=sync_btn,
                     alignment=ft.Alignment(0, 0),
@@ -178,11 +220,13 @@ class Sidebar(ft.Container):
         except Exception:
             pass
 
-def create_sidebar(on_nav_change, on_sync_click=None, active_route="calendario", sync_status_control=None, sync_button=None):
+def create_sidebar(on_nav_change, on_sync_click=None, on_theme_toggle=None, theme_name="light", active_route="calendario", sync_status_control=None, sync_button=None):
     """Función de compatibilidad que retorna una instancia de la clase Sidebar."""
     return Sidebar(
         on_nav_change=on_nav_change,
         on_sync_click=on_sync_click,
+        on_theme_toggle=on_theme_toggle,
+        theme_name=theme_name,
         active_route=active_route,
         sync_status_control=sync_status_control,
         sync_button=sync_button

@@ -7,13 +7,13 @@ from views.components.ui_helpers import create_border
 def create_icon_button(icon_name, tooltip, on_click):
     return ft.IconButton(
         icon=icon_name,
-        icon_color="#475569", # Gris oscuro (Slate 600)
+        icon_color=AppSettings.COLOR_TEXT_MUTED,
         icon_size=24,
         tooltip=tooltip,
         width=40,
         height=40,
-        bgcolor="#F8FAFC", # Muy levemente diferente del blanco (Slate 50)
-        hover_color="#F1F5F9", # Ligeramente más oscuro en hover (Slate 100)
+        bgcolor=AppSettings.COLOR_SURFACE_ALT,
+        hover_color=AppSettings.COLOR_SURFACE_MUTED,
         padding=0,
         style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=8)),
         on_click=on_click,

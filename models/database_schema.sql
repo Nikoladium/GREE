@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS reservas (
     espacio_id INTEGER NOT NULL,
     solicitante_id INTEGER,
     comentarios_excepcion TEXT,
+    estado_aprobacion TEXT NOT NULL DEFAULT 'confirmada',
     FOREIGN KEY (departamento_codigo) REFERENCES departamentos (codigo),
     FOREIGN KEY (responsable_codigo) REFERENCES responsables (codigo),
     FOREIGN KEY (evento_id) REFERENCES tipos_eventos (id),
@@ -217,3 +218,31 @@ ON evento_extras (evento_id, activo, orden);
 
 CREATE INDEX IF NOT EXISTS idx_reserva_evento_extras_reserva
 ON reserva_evento_extras (reserva_id);
+
+-- Tabla: MODIFICACIONES_PENDIENTES (sistema de aprobacion de cambios)
+CREATE TABLE IF NOT EXISTS modificaciones_pendientes (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    reserva_id             INTEGER NOT NULL,
+    reserva_sync_id        TEXT NOT NULL,
+    fecha_reserva          TEXT NOT NULL,
+    tipo_cambio            TEXT NOT NULL,
+    descripcion            TEXT NOT NULL,
+    valores_anteriores     TEXT NOT NULL,
+    valores_nuevos         TEXT NOT NULL,
+    precio_anterior        REAL NOT NULL,
+    precio_nuevo           REAL NOT NULL,
+    diferencia_precio      REAL NOT NULL,
+    estado                 TEXT NOT NULL DEFAULT 'pendiente',
+    dispositivo_origen     TEXT NOT NULL,
+    rol_origen             TEXT NOT NULL,
+    fecha_modificacion     TEXT NOT NULL,
+    dispositivo_resolucion TEXT,
+    rol_resolucion         TEXT,
+    fecha_resolucion       TEXT,
+    sync_id                TEXT,
+    created_at             TEXT,
+    updated_at             TEXT,
+    deleted_at             TEXT,
+    source_device_id       TEXT,
+    FOREIGN KEY (reserva_id) REFERENCES reservas(id)
+);

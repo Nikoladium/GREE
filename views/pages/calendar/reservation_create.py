@@ -7,6 +7,7 @@ from views.pages.calendar.ui_helpers import create_border, format_minutes, time_
 from views.pages.calendar.reservation_controls import create_reservation_controls
 
 def render_reservation_form(module, day_date, space, start_minutes):
+    fuera_de_ventana = reservation_rules.is_outside_time_window(day_date)
     departments = module.get_departments()
     responsibles = module.get_responsibles()
     requesters = module.get_requesters()
@@ -214,6 +215,11 @@ def render_reservation_form(module, day_date, space, start_minutes):
                 content=ft.Row([ft.Icon(ft.Icons.CLOUD_DONE_OUTLINED, size=20), ft.Text("Guardar")]),
                 bgcolor=AppSettings.COLOR_ESIC_BLUE,
                 color="white",
+                disabled=fuera_de_ventana,
+                tooltip=(
+                    "No se puede crear una reserva fuera de plazo"
+                    if fuera_de_ventana else None
+                ),
                 style=ft.ButtonStyle(
                     shape=ft.RoundedRectangleBorder(radius=8),
                     padding=16,
@@ -250,7 +256,7 @@ def render_reservation_form(module, day_date, space, start_minutes):
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                     ft.Container(height=10),
                     # Cuadrante 3: Organiza
                     ft.Row(
@@ -270,7 +276,7 @@ def render_reservation_form(module, day_date, space, start_minutes):
                     controls["responsible_dropdown"],
                     controls["requester_dropdown"],
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                 ],
                 width=350,
                 spacing=8,
@@ -278,7 +284,7 @@ def render_reservation_form(module, day_date, space, start_minutes):
             ),
             
             # Divisor Vertical
-            ft.VerticalDivider(width=1, color="#E2E8F0"),
+            ft.VerticalDivider(width=1, color=AppSettings.COLOR_BORDER),
             
             # Columna Derecha (Servicio + Intolerancias + Comentarios)
             ft.Column(
@@ -303,7 +309,7 @@ def render_reservation_form(module, day_date, space, start_minutes):
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                     ft.Container(height=10),
                     # Cuadrante 4: Extras, Intolerancias y Comentarios
                     ft.Row(
@@ -324,7 +330,7 @@ def render_reservation_form(module, day_date, space, start_minutes):
                     controls["intolerances_grid"],
                     controls["comments_field"],
                     ft.Container(height=10),
-                    ft.Divider(height=1, color="#E2E8F0"),
+                    ft.Divider(height=1, color=AppSettings.COLOR_BORDER),
                 ],
                 width=350,
                 spacing=8,

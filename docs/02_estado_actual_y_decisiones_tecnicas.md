@@ -83,10 +83,10 @@ Las reglas principales viven en `services/reservation_rules.py`. Actualmente val
 - Que departamento, responsable y servicio sean obligatorios.
 - Que el pax no supere el aforo del espacio segun el tipo de servicio.
 - Que no haya solapamientos con otra reserva del mismo espacio.
-- Que se bloqueen 2 horas posteriores por reacondicionamiento.
+- Que se bloquee 1 hora posterior por reacondicionamiento.
 - Que las cantidades de intolerancias no sean negativas ni superen individualmente el pax total.
 
-**En palabras simples: aqui esta el "sentido comun" del negocio. La app impide reservar donde no cabe la gente, evita pisar reservas y respeta las dos horas de limpieza/preparacion posteriores.**
+**En palabras simples: aqui esta el "sentido comun" del negocio. La app impide reservar donde no cabe la gente, evita pisar reservas y respeta la hora de limpieza/preparacion posterior.**
 
 ## 8. Servicio de reservas
 
@@ -162,7 +162,7 @@ Si una reserva empieza a la hora exacta, la celda de esa hora se pinta completa.
 
 ## 13. Reacondicionamiento de espacios
 
-Despues de cada evento se bloquean 2 horas adicionales en el mismo espacio. Estas dos horas tambien se pintan como ocupadas en la vista diaria.
+Despues de cada evento se bloquea 1 hora adicional en el mismo espacio. Esta hora tambien se pinta como ocupada en la vista diaria.
 
 **En palabras simples: si un evento acaba a las 11:00, la app no deja volver a usar ese espacio hasta las 13:00.**
 

@@ -52,6 +52,7 @@ REMOTE_SCHEMA_TABLES = (
     "evento_componentes",
     "evento_extras",
     "reserva_evento_extras",
+    "modificaciones_pendientes",
 )
 OPERATIONAL_SYNC_TABLES = (
     "personas",
@@ -60,6 +61,7 @@ OPERATIONAL_SYNC_TABLES = (
     "facturacion",
     "reserva_intolerancias",
     "reserva_evento_extras",
+    "modificaciones_pendientes",
 )
 PULL_TABLES = (
     "personas",
@@ -68,6 +70,7 @@ PULL_TABLES = (
     "facturacion",
     "reserva_intolerancias",
     "reserva_evento_extras",
+    "modificaciones_pendientes",
 )
 SYNC_ID_TABLES = set(PULL_TABLES)
 REMOTE_CHANGE_FETCH_LIMIT = 500
@@ -208,6 +211,7 @@ def _ensure_remote_sync_metadata(client):
         "reservas": {
             "sync_id": "TEXT",
             "solicitante_sync_id": "TEXT",
+            "estado_aprobacion": "TEXT NOT NULL DEFAULT 'confirmada'",
             "created_at": "TEXT",
             "updated_at": "TEXT",
             "deleted_at": "TEXT",
@@ -230,6 +234,14 @@ def _ensure_remote_sync_metadata(client):
             "source_device_id": "TEXT",
         },
         "reserva_evento_extras": {
+            "sync_id": "TEXT",
+            "reserva_sync_id": "TEXT",
+            "created_at": "TEXT",
+            "updated_at": "TEXT",
+            "deleted_at": "TEXT",
+            "source_device_id": "TEXT",
+        },
+        "modificaciones_pendientes": {
             "sync_id": "TEXT",
             "reserva_sync_id": "TEXT",
             "created_at": "TEXT",
@@ -577,7 +589,12 @@ def _prepare_remote_row(client, table_name, row, conn=None):
             "personas",
             row.get("solicitante_sync_id"),
         )
-    elif table_name in ("facturacion", "reserva_intolerancias", "reserva_evento_extras"):
+    elif table_name in (
+        "facturacion",
+        "reserva_intolerancias",
+        "reserva_evento_extras",
+        "modificaciones_pendientes",
+    ):
         reservation_id = _remote_id_by_sync_id(client, "reservas", row.get("reserva_sync_id"))
         if reservation_id is None:
             return None
@@ -720,7 +737,12 @@ def _prepare_local_row(conn, table_name, row, client=None):
         row["persona_id"] = person_id
     elif table_name == "reservas":
         row["solicitante_id"] = _local_person_id(conn, row.get("solicitante_sync_id"))
-    elif table_name in ("facturacion", "reserva_intolerancias", "reserva_evento_extras"):
+    elif table_name in (
+        "facturacion",
+        "reserva_intolerancias",
+        "reserva_evento_extras",
+        "modificaciones_pendientes",
+    ):
         reservation_id = _local_reservation_id(conn, row.get("reserva_sync_id"))
         if reservation_id is None:
             return None
@@ -967,10 +989,9 @@ def sync_bidirectional(fast=True):
     with _sync_lock:
         start_time = time.perf_counter()
         _log_sync_event(f"sync start fast={fast}")
-        if not fast:
-            # ensure_turso_schema uses a session-level cache, so this is nearly
-            # instant after the first call in this process.
-            ensure_turso_schema()
+        # Garantiza nuevas columnas remotas antes de pull/push. La comprobacion
+        # queda cacheada y solo tiene coste en el primer sync del proceso.
+        ensure_turso_schema()
 
         first_pull = pull_turso_to_local(ensure_schema=False, fast=fast)
         push_result = push_local_snapshot_to_turso(include_catalogs=False, ensure_schema=False)

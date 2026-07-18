@@ -118,6 +118,9 @@ def build_report(raw_filters):
         return {"ok": False, "message": error}
 
     rows = export_repository.fetch_billing_rows(filters)
+    pending_count = export_repository.fetch_pending_count_for_period(
+        filters["date_from"], filters["date_to"]
+    )
     total_facturar = _sum_rows(rows, "total_facturar")
     total_reservas = len(rows)
     total_comensales = sum(int(row.get("pax") or 0) for row in rows)
@@ -134,6 +137,7 @@ def build_report(raw_filters):
         "rows": rows,
         "columns": DETAIL_COLUMNS,
         "summary": summary,
+        "pending_approval_count": pending_count,
         "by_department": _group_totals(rows, "departamento_codigo", "departamento_nombre"),
         "by_event": _group_totals(rows, "evento_id", "evento_nombre"),
         "by_responsible": _group_totals(rows, "responsable_codigo", "responsable_nombre"),

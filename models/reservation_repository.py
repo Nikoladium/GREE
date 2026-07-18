@@ -51,7 +51,7 @@ def fetch_spaces(conn):
 def fetch_day_reservations(conn, day_date):
     rows = conn.execute(
         """
-        SELECT id, espacio_id, hora_inicio, hora_fin, pax
+        SELECT id, espacio_id, hora_inicio, hora_fin, pax, estado_aprobacion
         FROM reservas
         WHERE fecha = ?
           AND deleted_at IS NULL
@@ -68,6 +68,7 @@ def fetch_reservation_detail(conn, reservation_id):
         """
         SELECT
             r.id,
+            r.sync_id,
             r.fecha,
             r.hora_inicio,
             r.hora_fin,
@@ -78,6 +79,7 @@ def fetch_reservation_detail(conn, reservation_id):
             r.evento_id,
             r.espacio_id,
             r.comentarios_excepcion,
+            r.estado_aprobacion,
             e.nombre AS espacio_nombre,
             p.nombre AS solicitante_nombre,
             te.nombre AS evento_nombre,
@@ -246,16 +248,17 @@ def insert_reservation(
     comments,
     intolerance_counts,
     selected_extras,
+    estado_aprobacion="confirmada",
 ):
     cursor = conn.execute(
         f"""
         INSERT INTO reservas (
             fecha, hora_inicio, hora_fin, pax, departamento_codigo,
             responsable_codigo, solicitante_id, solicitante_sync_id, evento_id,
-            espacio_id, comentarios_excepcion, sync_id, created_at, updated_at,
-            source_device_id
+            espacio_id, comentarios_excepcion, estado_aprobacion, sync_id,
+            created_at, updated_at, source_device_id
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, (SELECT sync_id FROM personas WHERE id = ?), ?, ?, ?, ?, {utc_now_sql()}, {utc_now_sql()}, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, (SELECT sync_id FROM personas WHERE id = ?), ?, ?, ?, ?, ?, {utc_now_sql()}, {utc_now_sql()}, ?)
         """,
         (
             day_date.isoformat(),
@@ -269,6 +272,7 @@ def insert_reservation(
             event_id,
             space_id,
             comments,
+            estado_aprobacion,
             new_sync_id(),
             DEVICE_ID,
         ),
@@ -459,38 +463,32 @@ def update_reservation(
         )
 
 
-@with_db_session
-def delete_reservation(conn, reservation_id):
-    conn.execute(
-        f"""
-        UPDATE facturacion
-        SET deleted_at = {utc_now_sql()},
-            updated_at = {utc_now_sql()},
-            source_device_id = ?
-        WHERE reserva_id = ?
-        """,
-        (DEVICE_ID, reservation_id),
-    )
-    conn.execute(
-        f"""
-        UPDATE reserva_intolerancias
-        SET deleted_at = {utc_now_sql()},
-            updated_at = {utc_now_sql()},
-            source_device_id = ?
-        WHERE reserva_id = ?
-        """,
-        (DEVICE_ID, reservation_id),
-    )
-    conn.execute(
-        f"""
-        UPDATE reserva_evento_extras
-        SET deleted_at = {utc_now_sql()},
-            updated_at = {utc_now_sql()},
-            source_device_id = ?
-        WHERE reserva_id = ?
-        """,
-        (DEVICE_ID, reservation_id),
-    )
+def delete_reservation_in_session(conn, reservation_id, obsolete_pending=True):
+    """Elimina logicamente una reserva usando una conexion existente."""
+    if obsolete_pending:
+        conn.execute(
+            f"""UPDATE modificaciones_pendientes
+                SET estado = 'obsoleta',
+                    updated_at = {utc_now_sql()},
+                    source_device_id = ?
+                WHERE reserva_id = ?
+                  AND estado = 'pendiente'
+                  AND deleted_at IS NULL""",
+            (DEVICE_ID, reservation_id),
+        )
+    for table_name in (
+        "facturacion",
+        "reserva_intolerancias",
+        "reserva_evento_extras",
+    ):
+        conn.execute(
+            f"""UPDATE {table_name}
+                SET deleted_at = {utc_now_sql()},
+                    updated_at = {utc_now_sql()},
+                    source_device_id = ?
+                WHERE reserva_id = ?""",
+            (DEVICE_ID, reservation_id),
+        )
     conn.execute(
         f"""
         UPDATE reservas
@@ -501,6 +499,11 @@ def delete_reservation(conn, reservation_id):
         """,
         (DEVICE_ID, reservation_id),
     )
+
+
+@with_db_session
+def delete_reservation(conn, reservation_id):
+    delete_reservation_in_session(conn, reservation_id)
 
 
 @with_db_session

@@ -221,7 +221,7 @@ Reglas actuales:
 - responsable y solicitante deben pertenecer al departamento elegido;
 - aforo segun tipo de servicio;
 - bloqueo de solapes;
-- 2 horas de reacondicionamiento despues de cada evento;
+- 1 hora de reacondicionamiento despues de cada evento;
 - intolerancias no pueden superar individualmente el total de pax;
 - extras seleccionados deben pertenecer al servicio elegido.
 
@@ -312,4 +312,3 @@ python -c "from models.database import init_db; init_db()"
 ```
 
 **En palabras simples: el primer comando comprueba que el codigo Python no esta roto. El segundo actualiza la base local con las tablas y datos definidos.**
-
